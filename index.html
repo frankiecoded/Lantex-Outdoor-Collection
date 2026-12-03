@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fit n Fine Supplements KE | Premium Nutrition</title>
+    <title>Lantex Outdoor | Premium Gear & Hire</title>
     
-    <!-- Premium Athletic Fonts -->
+    <!-- Premium Outdoor Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -17,14 +17,15 @@
             theme: {
                 extend: {
                     colors: {
-                        lime: '#D4FF00',       // Extracted from FF Logo
-                        black: '#0A0A0A',      // Deep premium black
-                        dark: '#141414',       // Card background
-                        gray: '#262626',       // Borders and subtle text
+                        forest: '#0F291E',      // Deep green from logo
+                        sunset: '#EAA300',      // Orange from logo sun
+                        sand: '#F4F1EA',        // Premium warm background
+                        charcoal: '#1C1C1C',    // Sharp text
+                        muted: '#7A847A',       // Subtle green-grey for secondary text
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        display: ['Oswald', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
                     },
                 }
             }
@@ -37,24 +38,26 @@
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
     <style>
-        body { background-color: #0A0A0A; color: #FFFFFF; overflow-x: hidden; }
+        body { background-color: #F4F1EA; color: #1C1C1C; overflow-x: hidden; }
         
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0A0A0A; }
-        ::-webkit-scrollbar-thumb { background: #D4FF00; }
+        ::-webkit-scrollbar-track { background: #F4F1EA; }
+        ::-webkit-scrollbar-thumb { background: #0F291E; }
         
         /* Premium Scroll Reveal */
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
         
-        /* Hide scrollbar for category scroller */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
         /* Image Hover Effects */
-        .hover-zoom img { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
-        .hover-zoom:hover img { transform: scale(1.05); }
+        .hover-zoom img { transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .hover-zoom:hover img { transform: scale(1.03); }
+
+        /* Text Stroke for Hero */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 2px #F4F1EA;
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -63,25 +66,30 @@
     <script type="text/babel">
         const { useState, useEffect, useRef } = React;
 
-        // --- MOCK DATA (Supplements & Gear) ---
+        // --- MOCK DATA (Outdoor Gear) ---
         const PRODUCTS = [
-            { id: 1, name: 'Nitro Tech Whey Protein', price: 6500, category: 'Protein', image: 'https://images.unsplash.com/photo-1593095948071-474c5cc2989d?q=80&w=1000&auto=format&fit=crop', tag: 'BEST SELLER' },
-            { id: 2, name: 'Creatine Monohydrate', price: 3500, category: 'Performance', image: 'https://images.unsplash.com/photo-1579722820308-d74e571900a9?q=80&w=1000&auto=format&fit=crop', tag: 'NEW' },
-            { id: 3, name: 'Pro Knee Support', price: 2500, category: 'Accessories', image: 'https://images.unsplash.com/photo-1598289431512-b97b0917affc?q=80&w=1000&auto=format&fit=crop', tag: '' },
-            { id: 4, name: 'Hex Dumbbell Set', price: 12000, category: 'Equipment', image: 'https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?q=80&w=1000&auto=format&fit=crop', tag: '' },
+            { id: 1, name: 'Alpine Pro Tent (4P)', price: 18500, category: 'Camping', image: 'https://images.unsplash.com/photo-1504280387966-2b9b1c6c7c4a?q=80&w=1000&auto=format&fit=crop', tag: 'HIRE AVAILABLE' },
+            { id: 2, name: 'Summit Insulated Jacket', price: 12000, category: 'Apparel', image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=1000&auto=format&fit=crop', tag: 'NEW ARRIVAL' },
+            { id: 3, name: 'Trekker 65L Backpack', price: 8500, category: 'Gear', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=1000&auto=format&fit=crop', tag: '' },
+            { id: 4, name: 'Merino Wool Hiking Socks', price: 1500, category: 'Accessories', image: 'https://images.unsplash.com/photo-1582966772680-860e372bb558?q=80&w=1000&auto=format&fit=crop', tag: '' },
         ];
 
-        const CATEGORIES = ['Reviews', 'Knee Support', 'Product List', 'Dumbbells', 'Kettlebells', 'Wellness', 'Gym Accessories'];
+        const CATEGORIES = ['Hiking Gear', 'Camping', 'Apparel', 'Hire Services', 'Footwear', 'Accessories'];
 
-        // --- SVG ICONS ---
+        // --- ICONS ---
         const IconLogo = () => (
-            <div className="w-12 h-12 bg-lime rounded-full flex items-center justify-center text-black font-display font-bold text-xl tracking-tighter">
-                FF
-            </div>
+            <svg viewBox="0 0 100 100" className="w-12 h-12" fill="none">
+                <circle cx="50" cy="50" r="45" fill="#EAA300"/>
+                <path d="M50 10 C60 20 70 30 70 45 C70 60 60 75 50 90 C40 75 30 60 30 45 C30 30 40 20 50 10 Z" fill="#1C1C1C"/>
+                <path d="M50 25 C55 30 58 35 58 45 C58 55 55 65 50 75 C45 65 42 55 42 45 C42 35 45 30 50 25 Z" fill="#0F291E"/>
+                <path d="M35 35 C40 33 45 35 48 40 C45 38 40 36 35 35 Z" fill="#1C1C1C"/>
+                <path d="M65 35 C60 33 55 35 52 40 C55 38 60 36 65 35 Z" fill="#1C1C1C"/>
+            </svg>
         );
         const IconBag = () => (<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>);
         const IconX = () => (<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>);
         const IconCheck = () => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5"/></svg>);
+        const IconArrow = () => (<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>);
 
         // --- COMPONENTS ---
         const Reveal = ({ children, delay = 0, className = "" }) => {
@@ -102,6 +110,7 @@
             const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
             const [checkoutStep, setCheckoutStep] = useState(1);
             const [paymentMethod, setPaymentMethod] = useState('mpesa');
+            const [modalContent, setModalContent] = useState(null);
             const [scrolled, setScrolled] = useState(false);
 
             useEffect(() => {
@@ -115,73 +124,72 @@
             const cartTotal = cart.reduce((sum, item) => sum + item.price, 0);
 
             return (
-                <div className="min-h-screen relative font-sans bg-black text-white selection:bg-lime selection:text-black">
+                <div className="min-h-screen relative font-sans bg-sand text-charcoal selection:bg-sunset selection:text-charcoal">
                     
                     {/* ANNOUNCEMENT BAR */}
-                    <div className="bg-lime text-black text-[10px] uppercase tracking-widest text-center py-2 font-bold font-display">
-                        Free Delivery in Nairobi on Orders Over KES 5,000 | Shop New Arrivals
+                    <div className="bg-forest text-sand text-[10px] uppercase tracking-widest text-center py-2 font-semibold font-display">
+                        Retail & Wholesale | Camping Gear Hire Available | Call: 0720 894 964
                     </div>
 
                     {/* NAVBAR */}
-                    <nav className={`fixed w-full top-[32px] z-40 px-6 py-4 flex justify-between items-center transition-all duration-300 border-b border-gray-800 ${scrolled ? 'bg-black/90 backdrop-blur-md' : 'bg-transparent'}`}>
-                        <div className="flex items-center gap-8 text-sm font-display font-medium uppercase tracking-wider">
-                            <a href="#shop" className="hover:text-lime transition-colors">Shop</a>
-                            <a href="#categories" className="hover:text-lime transition-colors hidden md:block">Categories</a>
-                            <a href="#about" className="hover:text-lime transition-colors hidden md:block">About</a>
+                    <nav className={`fixed w-full top-[32px] z-40 px-6 py-4 flex justify-between items-center transition-all duration-300 border-b border-forest/10 ${scrolled ? 'bg-sand/90 backdrop-blur-md shadow-sm' : 'bg-transparent'}`}>
+                        <div className="flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.15em] font-display">
+                            <a href="#shop" className="hover:text-sunset transition-colors">Shop</a>
+                            <a href="#categories" className="hover:text-sunset transition-colors hidden md:block">Collections</a>
+                            <a href="#story" className="hover:text-sunset transition-colors hidden md:block">Our Story</a>
                         </div>
                         
                         <a href="#" className="flex items-center gap-3 absolute left-1/2 -translate-x-1/2 hover:scale-105 transition-transform">
                             <IconLogo />
                             <div className="hidden sm:flex flex-col">
-                                <span className="font-display font-bold text-lg leading-none tracking-widest">FIT N FINE</span>
-                                <span className="text-[9px] text-gray-400 uppercase tracking-widest">Supplements KE</span>
+                                <span className="font-display font-bold text-xl leading-none tracking-widest text-forest">Lantex</span>
+                                <span className="text-[9px] text-sunset uppercase tracking-widest font-bold">Outdoor Collection</span>
                             </div>
                         </a>
 
-                        <div className="flex items-center gap-6 text-sm font-display font-medium uppercase tracking-wider">
-                            <button className="hidden md:block hover:text-lime transition-colors">Login</button>
-                            <button onClick={() => setIsCartOpen(true)} className="relative hover:text-lime transition-colors flex items-center gap-2">
-                                Bag {cart.length > 0 && <span className="bg-lime text-black w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold">{cart.length}</span>}
+                        <div className="flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.15em] font-display">
+                            <button className="hidden md:block hover:text-sunset transition-colors">Login</button>
+                            <button onClick={() => setIsCartOpen(true)} className="relative hover:text-sunset transition-colors flex items-center gap-2">
+                                Cart {cart.length > 0 && <span className="bg-sunset text-charcoal w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold">{cart.length}</span>}
                             </button>
                         </div>
                     </nav>
 
                     {/* HERO SECTION */}
-                    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+                    <section className="relative h-screen flex items-center justify-center overflow-hidden bg-forest">
                         <div className="absolute inset-0 z-0">
-                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2000&auto=format&fit=crop" alt="Gym Hero" className="w-full h-full object-cover object-center opacity-40 grayscale" />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2500&auto=format&fit=crop" alt="Mountain Hero" className="w-full h-full object-cover object-center opacity-60" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/40 to-transparent"></div>
                         </div>
                         
-                        <div className="relative z-10 w-full max-w-7xl px-6 flex flex-col items-start mt-20">
+                        <div className="relative z-10 w-full max-w-7xl px-6 flex flex-col items-start text-sand mt-20">
                             <Reveal delay={100}>
-                                <span className="bg-lime text-black px-3 py-1 text-xs font-bold uppercase tracking-widest font-display mb-6 inline-block">
-                                    Fuel Your Ambition
+                                <span className="border border-sunset text-sunset px-3 py-1 text-xs font-bold uppercase tracking-widest font-display mb-6 inline-block bg-forest/50 backdrop-blur-sm">
+                                    Equip Your Adventure
                                 </span>
                             </Reveal>
                             <Reveal delay={200}>
-                                <h1 className="text-6xl md:text-[8rem] font-display font-bold leading-[0.9] tracking-tighter mb-8 uppercase">
-                                    Push <br/><span className="text-transparent stroke-text" style={{ WebkitTextStroke: '1px #D4FF00' }}>Beyond</span> <br/>Limits.
+                                <h1 className="text-6xl md:text-[9rem] font-display font-bold leading-[0.85] tracking-tighter mb-8 uppercase">
+                                    Conquer <br/><span className="text-outline">The</span> <br/>Wild.
                                 </h1>
                             </Reveal>
                             <Reveal delay={300}>
-                                <a href="#shop" className="bg-lime text-black px-10 py-5 text-sm font-bold uppercase tracking-widest hover:bg-white transition-all duration-300 font-display">
-                                    Shop The Collection
+                                <a href="#shop" className="bg-sunset text-charcoal px-10 py-5 text-sm font-bold uppercase tracking-widest hover:bg-sand transition-all duration-300 font-display flex items-center gap-4">
+                                    Shop The Gear <IconArrow />
                                 </a>
                             </Reveal>
                         </div>
                     </section>
 
-                    {/* CATEGORIES SCROLLER (Like IG Highlights) */}
-                    <section id="categories" className="py-12 border-y border-gray-800 bg-dark overflow-x-auto no-scrollbar">
-                        <div className="max-w-7xl mx-auto px-6 flex gap-8">
+                    {/* CATEGORIES STRIP */}
+                    <section id="categories" className="py-16 border-b border-forest/10 bg-sand overflow-x-auto no-scrollbar">
+                        <div className="max-w-7xl mx-auto px-6 flex gap-12 justify-center">
                             {CATEGORIES.map((cat, i) => (
-                                <div key={i} className="flex flex-col items-center gap-3 cursor-pointer group shrink-0">
-                                    <div className="w-20 h-20 rounded-full border-2 border-gray-700 group-hover:border-lime flex items-center justify-center transition-colors bg-black relative overflow-hidden">
-                                        <span className="font-display font-bold text-lg text-gray-500 group-hover:text-lime transition-colors z-10">{cat.charAt(0)}</span>
-                                        <div className="absolute inset-0 bg-lime opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                                <div key={i} className="flex flex-col items-center gap-4 cursor-pointer group shrink-0">
+                                    <div className="w-24 h-24 rounded-full border border-forest/20 flex items-center justify-center transition-all group-hover:border-sunset group-hover:shadow-lg bg-white overflow-hidden relative">
+                                        <span className="font-display font-bold text-xl text-forest group-hover:text-sunset transition-colors z-10">{cat.charAt(0)}</span>
                                     </div>
-                                    <span className="text-[10px] uppercase font-bold tracking-widest text-gray-400 group-hover:text-white transition-colors">{cat}</span>
+                                    <span className="text-[10px] uppercase font-bold tracking-widest text-muted group-hover:text-forest transition-colors">{cat}</span>
                                 </div>
                             ))}
                         </div>
@@ -190,38 +198,38 @@
                     {/* PRODUCTS */}
                     <section id="shop" className="py-24 px-6 max-w-7xl mx-auto">
                         <Reveal>
-                            <div className="flex justify-between items-end mb-12 border-b border-gray-800 pb-6">
-                                <h2 className="text-4xl md:text-6xl font-display font-bold uppercase tracking-tight">Best Sellers</h2>
-                                <span className="text-xs font-bold tracking-widest text-lime mb-2 uppercase cursor-pointer hover:text-white transition-colors">View All</span>
+                            <div className="flex justify-between items-end mb-16 border-b border-forest/20 pb-6">
+                                <h2 className="text-4xl md:text-6xl font-display font-bold uppercase tracking-tight text-forest">Featured Gear</h2>
+                                <span className="text-xs font-bold tracking-widest text-sunset mb-2 uppercase cursor-pointer hover:text-forest transition-colors font-display">View All</span>
                             </div>
                         </Reveal>
                         
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                             {PRODUCTS.map((product, i) => (
                                 <Reveal key={product.id} delay={i * 100}>
-                                    <div className="group cursor-pointer hover-zoom bg-dark border border-gray-800 hover:border-lime transition-colors duration-300">
-                                        <div className="relative aspect-square overflow-hidden bg-black">
+                                    <div className="group cursor-pointer hover-zoom bg-white border border-forest/10 hover:border-forest/30 transition-colors duration-300">
+                                        <div className="relative aspect-[4/5] overflow-hidden bg-sand/50">
                                             {product.tag && (
-                                                <span className="absolute top-4 left-4 z-10 bg-lime text-black text-[10px] font-bold uppercase tracking-widest px-3 py-1 font-display">
+                                                <span className="absolute top-4 left-4 z-10 bg-forest text-sand text-[9px] font-bold uppercase tracking-widest px-3 py-1 font-display">
                                                     {product.tag}
                                                 </span>
                                             )}
-                                            <img src={product.image} alt={product.name} className="w-full h-full object-cover mix-blend-lighten" />
+                                            <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
                                             
                                             {/* Quick Add Overlay */}
-                                            <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black to-transparent pt-12">
+                                            <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/50 to-transparent pt-12">
                                                 <button 
                                                     onClick={() => addToCart(product)} 
-                                                    className="w-full bg-lime text-black py-3 text-xs font-bold uppercase tracking-widest font-display hover:bg-white transition-colors"
+                                                    className="w-full bg-sunset text-charcoal py-3 text-xs font-bold uppercase tracking-widest font-display hover:bg-forest hover:text-sand transition-colors"
                                                 >
                                                     Add to Cart
                                                 </button>
                                             </div>
                                         </div>
-                                        <div className="p-5">
-                                            <p className="text-[10px] uppercase tracking-widest text-lime font-bold mb-2">{product.category}</p>
-                                            <h3 className="font-display font-bold text-xl leading-tight mb-2">{product.name}</h3>
-                                            <p className="font-medium text-gray-400">KES {product.price.toLocaleString()}</p>
+                                        <div className="p-6">
+                                            <p className="text-[10px] uppercase tracking-widest text-muted font-bold mb-2">{product.category}</p>
+                                            <h3 className="font-display font-bold text-xl leading-tight mb-3 text-forest">{product.name}</h3>
+                                            <p className="font-semibold text-charcoal">KES {product.price.toLocaleString()}</p>
                                         </div>
                                     </div>
                                 </Reveal>
@@ -230,70 +238,73 @@
                     </section>
 
                     {/* EDITORIAL / ABOUT */}
-                    <section id="about" className="bg-dark py-24 border-y border-gray-800">
+                    <section id="story" className="bg-forest py-24 text-sand">
                         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
                             <Reveal>
                                 <h2 className="text-5xl md:text-7xl font-display font-bold uppercase leading-[0.9] tracking-tighter mb-8">
-                                    Premium <br/><span className="text-lime">Fuel.</span>
+                                    Born in <br/><span className="text-sunset">Nairobi.</span><br/>Built for the World.
                                 </h2>
-                                <p className="text-gray-400 text-lg leading-relaxed mb-10 max-w-md">
-                                    We source only the highest quality supplements and gym accessories. Whether you are bulking, cutting, or maintaining, Fit n Fine KE is your ultimate partner in performance.
+                                <p className="text-sand/70 text-lg leading-relaxed mb-10 max-w-md">
+                                    From the peaks of Kilimanjaro to the trails of the Aberdares, Lantex Outdoor Collection provides the gear you need to push your limits. We offer premium sales, retail, wholesale, and reliable hire services.
                                 </p>
-                                <div className="grid grid-cols-2 gap-8 border-t border-gray-800 pt-8">
+                                <div className="grid grid-cols-2 gap-8 border-t border-sand/20 pt-8">
                                     <div>
-                                        <h4 className="font-display font-bold text-2xl text-lime mb-2">100%</h4>
-                                        <p className="text-xs uppercase tracking-widest text-gray-500">Authentic Products</p>
+                                        <h4 className="font-display font-bold text-2xl text-sunset mb-2">Authentic</h4>
+                                        <p className="text-xs uppercase tracking-widest text-sand/50">Top global brands</p>
                                     </div>
                                     <div>
-                                        <h4 className="font-display font-bold text-2xl text-lime mb-2">24/7</h4>
-                                        <p className="text-xs uppercase tracking-widest text-gray-500">Customer Support</p>
+                                        <h4 className="font-display font-bold text-2xl text-sunset mb-2">Accessible</h4>
+                                        <p className="text-xs uppercase tracking-widest text-sand/50">Affordable hire options</p>
                                     </div>
                                 </div>
                             </Reveal>
                             <Reveal delay={200} className="relative h-[600px]">
-                                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1000&auto=format&fit=crop" alt="Gym Lifestyle" className="w-full h-full object-cover grayscale" />
-                                <div className="absolute inset-0 border-2 border-lime translate-x-4 translate-y-4 -z-10"></div>
+                                <img src="https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?q=80&w=1000&auto=format&fit=crop" alt="Hiking Lifestyle" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" />
+                                <div className="absolute -bottom-6 -left-6 bg-sunset text-charcoal p-6 w-48 hidden md:block">
+                                    <p className="font-display font-bold text-lg leading-tight">Visit Our Store: Ambassador Court, Moi Ave</p>
+                                </div>
                             </Reveal>
                         </div>
                     </section>
 
                     {/* FOOTER */}
-                    <footer className="bg-black pt-20 pb-10 px-6">
+                    <footer className="bg-sand pt-20 pb-10 px-6 border-t border-forest/10">
                         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
                             <div className="col-span-1 md:col-span-2">
                                 <div className="flex items-center gap-3 mb-6">
                                     <IconLogo />
                                     <div className="flex flex-col">
-                                        <span className="font-display font-bold text-xl leading-none tracking-widest">FIT N FINE</span>
-                                        <span className="text-[9px] text-gray-400 uppercase tracking-widest">Supplements KE</span>
+                                        <span className="font-display font-bold text-xl leading-none tracking-widest text-forest">Lantex</span>
+                                        <span className="text-[9px] text-sunset uppercase tracking-widest font-bold">Outdoor Collection</span>
                                     </div>
                                 </div>
-                                <p className="text-gray-400 max-w-sm mb-6 text-sm leading-relaxed">Bodybuilding Supplements & Accessories. StanBank House, Opposite Archives 6th Floor, Wing B Room B619, Nairobi.</p>
+                                <p className="text-muted max-w-sm mb-6 text-sm leading-relaxed">Hiking & Camping Gear | Sales & Hire | Retail & Wholesale. Ambassador Court, Block E, Moi Avenue, Nairobi.</p>
+                                <p className="text-forest font-bold text-sm mb-6">Call/WhatsApp: 0720 894 964</p>
                             </div>
                             <div>
-                                <h4 className="font-display font-bold uppercase tracking-widest text-sm mb-6 text-lime">Shop</h4>
-                                <ul className="space-y-4 text-gray-400 text-sm font-medium">
-                                    <li><a href="#" className="hover:text-lime transition-colors">All Products</a></li>
-                                    <li><a href="#" className="hover:text-lime transition-colors">Protein</a></li>
-                                    <li><a href="#" className="hover:text-lime transition-colors">Pre-Workout</a></li>
-                                    <li><a href="#" className="hover:text-lime transition-colors">Accessories</a></li>
+                                <h4 className="font-display font-bold uppercase tracking-widest text-sm mb-6 text-forest">Shop</h4>
+                                <ul className="space-y-4 text-muted text-sm font-medium">
+                                    <li><a href="#" className="hover:text-sunset transition-colors">All Gear</a></li>
+                                    <li><a href="#" className="hover:text-sunset transition-colors">Camping</a></li>
+                                    <li><a href="#" className="hover:text-sunset transition-colors">Hire Services</a></li>
+                                    <li><a href="#" className="hover:text-sunset transition-colors">Apparel</a></li>
                                 </ul>
                             </div>
                             <div>
-                                <h4 className="font-display font-bold uppercase tracking-widest text-sm mb-6 text-lime">Support</h4>
-                                <ul className="space-y-4 text-gray-400 text-sm font-medium">
-                                    <li><a href="#" className="hover:text-lime transition-colors">Shipping Info</a></li>
-                                    <li><a href="#" className="hover:text-lime transition-colors">Returns</a></li>
-                                    <li><a href="#" className="hover:text-lime transition-colors">Contact Us</a></li>
-                                    <li><a href="#" className="hover:text-lime transition-colors">Track Order</a></li>
+                                <h4 className="font-display font-bold uppercase tracking-widest text-sm mb-6 text-forest">Support</h4>
+                                <ul className="space-y-4 text-muted text-sm font-medium">
+                                    <li><button onClick={() => setModalContent('shipping')} className="hover:text-sunset transition-colors text-left">Shipping & Returns</button></li>
+                                    <li><button onClick={() => setModalContent('size')} className="hover:text-sunset transition-colors text-left">Size Guide</button></li>
+                                    <li><a href="#" className="hover:text-sunset transition-colors">Contact Us</a></li>
+                                    <li><a href="#" className="hover:text-sunset transition-colors">Track Order</a></li>
                                 </ul>
                             </div>
                         </div>
-                        <div className="max-w-7xl mx-auto pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-gray-600 uppercase tracking-widest font-bold">
-                            <p>© 2024 FIT N FINE SUPPLEMENTS KE. ALL RIGHTS RESERVED.</p>
+                        <div className="max-w-7xl mx-auto pt-8 border-t border-forest/10 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-muted uppercase tracking-widest font-bold">
+                            <p>© 2024 LANTEX OUTDOOR COLLECTION. ALL RIGHTS RESERVED.</p>
                             <div className="flex gap-6">
-                                <a href="#" className="hover:text-white transition-colors">Instagram</a>
-                                <a href="#" className="hover:text-white transition-colors">TikTok</a>
+                                <a href="#" className="hover:text-forest transition-colors">Instagram</a>
+                                <a href="#" className="hover:text-forest transition-colors">WhatsApp</a>
                             </div>
                         </div>
                     </footer>
@@ -301,35 +312,35 @@
                     {/* --- CART DRAWER --- */}
                     {isCartOpen && (
                         <div className="fixed inset-0 z-[100] flex justify-end">
-                            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setIsCartOpen(false)}></div>
-                            <div className="relative w-full max-w-md bg-dark h-full border-l border-gray-800 shadow-2xl flex flex-col animate-[slideIn_0.3s_ease-out]">
-                                <div className="flex justify-between items-center p-6 border-b border-gray-800">
-                                    <h2 className="text-2xl font-display font-bold uppercase">Your Bag ({cart.length})</h2>
-                                    <button onClick={() => setIsCartOpen(false)} className="hover:text-lime transition-colors"><IconX /></button>
+                            <div className="absolute inset-0 bg-forest/60 backdrop-blur-sm" onClick={() => setIsCartOpen(false)}></div>
+                            <div className="relative w-full max-w-md bg-sand h-full border-l border-forest/20 shadow-2xl flex flex-col animate-[slideIn_0.3s_ease-out]">
+                                <div className="flex justify-between items-center p-6 border-b border-forest/10 bg-white">
+                                    <h2 className="text-2xl font-display font-bold uppercase text-forest">Your Cart ({cart.length})</h2>
+                                    <button onClick={() => setIsCartOpen(false)} className="hover:text-sunset transition-colors"><IconX /></button>
                                 </div>
                                 
                                 <div className="flex-1 overflow-y-auto p-6">
                                     {cart.length === 0 ? (
-                                        <div className="h-full flex flex-col items-center justify-center text-gray-500">
+                                        <div className="h-full flex flex-col items-center justify-center text-muted">
                                             <IconBag />
-                                            <p className="mt-4 font-display uppercase tracking-widest">Your bag is empty.</p>
+                                            <p className="mt-4 font-display uppercase tracking-widest">Your cart is empty.</p>
                                         </div>
                                     ) : (
                                         <div className="space-y-6">
                                             {cart.map((item) => (
-                                                <div key={item.cartId} className="flex gap-4">
-                                                    <img src={item.image} alt={item.name} className="w-20 h-24 object-cover bg-black border border-gray-800" />
-                                                    <div className="flex-1 flex flex-col justify-between border-b border-gray-800 pb-4">
+                                                <div key={item.cartId} className="flex gap-4 bg-white p-4 border border-forest/10">
+                                                    <img src={item.image} alt={item.name} className="w-20 h-24 object-cover bg-sand" />
+                                                    <div className="flex-1 flex flex-col justify-between">
                                                         <div>
                                                             <div className="flex justify-between items-start">
-                                                                <h3 className="font-display font-bold text-lg leading-tight pr-2">{item.name}</h3>
-                                                                <button onClick={() => removeFromCart(item.cartId)} className="text-gray-500 hover:text-red-500"><IconX /></button>
+                                                                <h3 className="font-display font-bold text-lg leading-tight pr-2 text-forest">{item.name}</h3>
+                                                                <button onClick={() => removeFromCart(item.cartId)} className="text-muted hover:text-red-500"><IconX /></button>
                                                             </div>
-                                                            <p className="text-[10px] uppercase tracking-widest text-gray-400 mt-1">{item.category}</p>
+                                                            <p className="text-[10px] uppercase tracking-widest text-muted mt-1">{item.category}</p>
                                                         </div>
                                                         <div className="flex justify-between items-center mt-4">
-                                                            <span className="text-xs border border-gray-700 px-2 py-1 font-bold">QTY: 1</span>
-                                                            <span className="font-bold text-lime">KES {item.price.toLocaleString()}</span>
+                                                            <span className="text-xs border border-forest/20 px-2 py-1 font-bold">QTY: 1</span>
+                                                            <span className="font-bold text-forest">KES {item.price.toLocaleString()}</span>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -339,12 +350,12 @@
                                 </div>
 
                                 {cart.length > 0 && (
-                                    <div className="p-6 border-t border-gray-800 bg-black">
-                                        <div className="flex justify-between mb-6 font-display font-bold text-2xl uppercase">
+                                    <div className="p-6 border-t border-forest/10 bg-white">
+                                        <div className="flex justify-between mb-6 font-display font-bold text-2xl uppercase text-forest">
                                             <span>Subtotal</span>
-                                            <span className="text-lime">KES {cartTotal.toLocaleString()}</span>
+                                            <span className="text-sunset">KES {cartTotal.toLocaleString()}</span>
                                         </div>
-                                        <button onClick={() => { setIsCartOpen(false); setIsCheckoutOpen(true); }} className="w-full bg-lime text-black py-5 text-sm font-bold uppercase tracking-widest hover:bg-white transition-colors font-display">
+                                        <button onClick={() => { setIsCartOpen(false); setIsCheckoutOpen(true); }} className="w-full bg-forest text-sand py-5 text-sm font-bold uppercase tracking-widest hover:bg-sunset hover:text-charcoal transition-colors font-display">
                                             Proceed to Checkout
                                         </button>
                                     </div>
@@ -356,100 +367,100 @@
                     {/* --- CHECKOUT MODAL --- */}
                     {isCheckoutOpen && (
                         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-                            <div className="absolute inset-0 bg-black/90 backdrop-blur-md" onClick={() => setIsCheckoutOpen(false)}></div>
+                            <div className="absolute inset-0 bg-forest/80 backdrop-blur-md" onClick={() => setIsCheckoutOpen(false)}></div>
                             
-                            <div className="relative bg-dark w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-gray-800 shadow-2xl flex flex-col md:flex-row">
+                            <div className="relative bg-sand w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-forest/20 shadow-2xl flex flex-col md:flex-row">
                                 {checkoutStep === 3 ? (
-                                    <div className="w-full p-16 text-center flex flex-col items-center justify-center min-h-[500px]">
-                                        <div className="w-20 h-20 bg-lime rounded-full flex items-center justify-center text-black mb-8">
+                                    <div className="w-full p-16 text-center flex flex-col items-center justify-center min-h-[500px] bg-white">
+                                        <div className="w-20 h-20 bg-forest rounded-full flex items-center justify-center text-sand mb-8">
                                             <IconCheck />
                                         </div>
-                                        <h2 className="text-4xl font-display font-bold uppercase mb-4 text-white">Order Confirmed.</h2>
-                                        <p className="text-gray-400 mb-10 max-w-md">Thank you for your order. We've sent a confirmation to your email. Our team will contact you shortly for delivery.</p>
-                                        <button onClick={() => { setCheckoutStep(1); setIsCheckoutOpen(false); setCart([]); }} className="bg-lime text-black px-10 py-4 text-sm font-bold uppercase tracking-widest hover:bg-white transition-colors font-display">
+                                        <h2 className="text-4xl font-display font-bold uppercase mb-4 text-forest">Order Confirmed.</h2>
+                                        <p className="text-muted mb-10 max-w-md">Thank you for your order. We've sent a confirmation to your email. Our team will contact you shortly for delivery or pickup arrangements.</p>
+                                        <button onClick={() => { setCheckoutStep(1); setIsCheckoutOpen(false); setCart([]); }} className="bg-sunset text-charcoal px-10 py-4 text-sm font-bold uppercase tracking-widest hover:bg-forest hover:text-sand transition-colors font-display">
                                             Return to Store
                                         </button>
                                     </div>
                                 ) : (
                                     <>
-                                        <div className="flex-1 p-8 md:p-12">
-                                            <div className="flex justify-between items-center mb-10 border-b border-gray-800 pb-4">
-                                                <h2 className="text-3xl font-display font-bold uppercase">Checkout</h2>
-                                                <button onClick={() => setIsCheckoutOpen(false)} className="hover:text-lime transition-colors"><IconX /></button>
+                                        <div className="flex-1 p-8 md:p-12 bg-white">
+                                            <div className="flex justify-between items-center mb-10 border-b border-forest/10 pb-4">
+                                                <h2 className="text-3xl font-display font-bold uppercase text-forest">Checkout</h2>
+                                                <button onClick={() => setIsCheckoutOpen(false)} className="hover:text-sunset transition-colors"><IconX /></button>
                                             </div>
 
                                             {checkoutStep === 1 ? (
                                                 <div className="space-y-8">
                                                     <div>
-                                                        <h3 className="text-xs font-bold uppercase tracking-widest text-lime mb-4 font-display">01. Contact Info</h3>
-                                                        <input type="email" placeholder="Email Address" className="w-full bg-black border border-gray-700 p-4 mb-4 text-sm focus:outline-none focus:border-lime text-white transition-colors" required />
-                                                        <input type="tel" placeholder="Phone Number" className="w-full bg-black border border-gray-700 p-4 text-sm focus:outline-none focus:border-lime text-white transition-colors" required />
+                                                        <h3 className="text-xs font-bold uppercase tracking-widest text-sunset mb-4 font-display">01. Contact Info</h3>
+                                                        <input type="email" placeholder="Email Address" className="w-full bg-sand border border-forest/20 p-4 mb-4 text-sm focus:outline-none focus:border-forest text-charcoal transition-colors" required />
+                                                        <input type="tel" placeholder="Phone Number" className="w-full bg-sand border border-forest/20 p-4 text-sm focus:outline-none focus:border-forest text-charcoal transition-colors" required />
                                                     </div>
                                                     <div>
-                                                        <h3 className="text-xs font-bold uppercase tracking-widest text-lime mb-4 font-display">02. Shipping Address</h3>
+                                                        <h3 className="text-xs font-bold uppercase tracking-widest text-sunset mb-4 font-display">02. Shipping Address</h3>
                                                         <div className="grid grid-cols-2 gap-4 mb-4">
-                                                            <input type="text" placeholder="First Name" className="w-full bg-black border border-gray-700 p-4 text-sm focus:outline-none focus:border-lime text-white" required />
-                                                            <input type="text" placeholder="Last Name" className="w-full bg-black border border-gray-700 p-4 text-sm focus:outline-none focus:border-lime text-white" required />
+                                                            <input type="text" placeholder="First Name" className="w-full bg-sand border border-forest/20 p-4 text-sm focus:outline-none focus:border-forest text-charcoal" required />
+                                                            <input type="text" placeholder="Last Name" className="w-full bg-sand border border-forest/20 p-4 text-sm focus:outline-none focus:border-forest text-charcoal" required />
                                                         </div>
-                                                        <input type="text" placeholder="Address" className="w-full bg-black border border-gray-700 p-4 mb-4 text-sm focus:outline-none focus:border-lime text-white" required />
-                                                        <input type="text" placeholder="City (e.g., Nairobi)" className="w-full bg-black border border-gray-700 p-4 text-sm focus:outline-none focus:border-lime text-white" required />
+                                                        <input type="text" placeholder="Address" className="w-full bg-sand border border-forest/20 p-4 mb-4 text-sm focus:outline-none focus:border-forest text-charcoal" required />
+                                                        <input type="text" placeholder="City (e.g., Nairobi)" className="w-full bg-sand border border-forest/20 p-4 text-sm focus:outline-none focus:border-forest text-charcoal" required />
                                                     </div>
-                                                    <button onClick={() => setCheckoutStep(2)} className="w-full bg-lime text-black py-5 text-sm font-bold uppercase tracking-widest mt-4 hover:bg-white transition-colors font-display">
+                                                    <button onClick={() => setCheckoutStep(2)} className="w-full bg-forest text-sand py-5 text-sm font-bold uppercase tracking-widest mt-4 hover:bg-sunset hover:text-charcoal transition-colors font-display">
                                                         Continue to Payment
                                                     </button>
                                                 </div>
                                             ) : (
                                                 <form onSubmit={(e) => { e.preventDefault(); setCheckoutStep(3); }} className="space-y-8">
                                                     <div>
-                                                        <h3 className="text-xs font-bold uppercase tracking-widest text-lime mb-4 font-display">03. Payment Method</h3>
+                                                        <h3 className="text-xs font-bold uppercase tracking-widest text-sunset mb-4 font-display">03. Payment Method</h3>
                                                         <div className="space-y-3">
-                                                            <label className={`border p-4 flex items-center gap-4 cursor-pointer transition-colors ${paymentMethod === 'mpesa' ? 'border-lime bg-black' : 'border-gray-700 hover:border-gray-500'}`}>
-                                                                <input type="radio" checked={paymentMethod === 'mpesa'} onChange={() => setPaymentMethod('mpesa')} className="accent-lime" />
+                                                            <label className={`border p-4 flex items-center gap-4 cursor-pointer transition-colors ${paymentMethod === 'mpesa' ? 'border-forest bg-sand' : 'border-forest/20 hover:border-forest/50'}`}>
+                                                                <input type="radio" checked={paymentMethod === 'mpesa'} onChange={() => setPaymentMethod('mpesa')} className="accent-forest" />
                                                                 <div className="flex-1">
-                                                                    <span className="font-bold text-sm block font-display uppercase tracking-wider">M-Pesa</span>
-                                                                    <span className="text-xs text-gray-400">Pay securely via STK Push</span>
+                                                                    <span className="font-bold text-sm block font-display uppercase tracking-wider text-forest">M-Pesa</span>
+                                                                    <span className="text-xs text-muted">Pay securely via STK Push</span>
                                                                 </div>
                                                             </label>
-                                                            <label className={`border p-4 flex items-center gap-4 cursor-pointer transition-colors ${paymentMethod === 'card' ? 'border-lime bg-black' : 'border-gray-700 hover:border-gray-500'}`}>
-                                                                <input type="radio" checked={paymentMethod === 'card'} onChange={() => setPaymentMethod('card')} className="accent-lime" />
+                                                            <label className={`border p-4 flex items-center gap-4 cursor-pointer transition-colors ${paymentMethod === 'card' ? 'border-forest bg-sand' : 'border-forest/20 hover:border-forest/50'}`}>
+                                                                <input type="radio" checked={paymentMethod === 'card'} onChange={() => setPaymentMethod('card')} className="accent-forest" />
                                                                 <div className="flex-1">
-                                                                    <span className="font-bold text-sm block font-display uppercase tracking-wider">Credit / Debit Card</span>
-                                                                    <span className="text-xs text-gray-400">Visa, Mastercard</span>
+                                                                    <span className="font-bold text-sm block font-display uppercase tracking-wider text-forest">Credit / Debit Card</span>
+                                                                    <span className="text-xs text-muted">Visa, Mastercard</span>
                                                                 </div>
                                                             </label>
-                                                            <label className={`border p-4 flex items-center gap-4 cursor-pointer transition-colors ${paymentMethod === 'bank' ? 'border-lime bg-black' : 'border-gray-700 hover:border-gray-500'}`}>
-                                                                <input type="radio" checked={paymentMethod === 'bank'} onChange={() => setPaymentMethod('bank')} className="accent-lime" />
+                                                            <label className={`border p-4 flex items-center gap-4 cursor-pointer transition-colors ${paymentMethod === 'bank' ? 'border-forest bg-sand' : 'border-forest/20 hover:border-forest/50'}`}>
+                                                                <input type="radio" checked={paymentMethod === 'bank'} onChange={() => setPaymentMethod('bank')} className="accent-forest" />
                                                                 <div className="flex-1">
-                                                                    <span className="font-bold text-sm block font-display uppercase tracking-wider">Bank Transfer</span>
-                                                                    <span className="text-xs text-gray-400">Direct deposit</span>
+                                                                    <span className="font-bold text-sm block font-display uppercase tracking-wider text-forest">Bank Transfer</span>
+                                                                    <span className="text-xs text-muted">Direct deposit</span>
                                                                 </div>
                                                             </label>
                                                         </div>
 
                                                         {/* Dynamic Payment Fields */}
                                                         {paymentMethod === 'mpesa' && (
-                                                            <div className="mt-6 bg-black p-6 border border-gray-800">
-                                                                <p className="text-xs text-gray-400 mb-3">Enter your Safaricom number to receive a payment prompt.</p>
-                                                                <input type="tel" placeholder="07XX XXX XXX" className="w-full bg-dark border border-gray-700 p-4 text-sm focus:outline-none focus:border-lime text-white" required />
+                                                            <div className="mt-6 bg-sand p-6 border border-forest/10">
+                                                                <p className="text-xs text-muted mb-3">Enter your Safaricom number to receive a payment prompt.</p>
+                                                                <input type="tel" placeholder="07XX XXX XXX" className="w-full bg-white border border-forest/20 p-4 text-sm focus:outline-none focus:border-forest text-charcoal" required />
                                                             </div>
                                                         )}
                                                         {paymentMethod === 'card' && (
-                                                            <div className="mt-6 bg-black p-6 border border-gray-800 space-y-4">
-                                                                <input type="text" placeholder="Card Number" className="w-full bg-dark border border-gray-700 p-4 text-sm focus:outline-none focus:border-lime text-white" required />
+                                                            <div className="mt-6 bg-sand p-6 border border-forest/10 space-y-4">
+                                                                <input type="text" placeholder="Card Number" className="w-full bg-white border border-forest/20 p-4 text-sm focus:outline-none focus:border-forest text-charcoal" required />
                                                                 <div className="grid grid-cols-2 gap-4">
-                                                                    <input type="text" placeholder="MM/YY" className="w-full bg-dark border border-gray-700 p-4 text-sm focus:outline-none focus:border-lime text-white" required />
-                                                                    <input type="text" placeholder="CVC" className="w-full bg-dark border border-gray-700 p-4 text-sm focus:outline-none focus:border-lime text-white" required />
+                                                                    <input type="text" placeholder="MM/YY" className="w-full bg-white border border-forest/20 p-4 text-sm focus:outline-none focus:border-forest text-charcoal" required />
+                                                                    <input type="text" placeholder="CVC" className="w-full bg-white border border-forest/20 p-4 text-sm focus:outline-none focus:border-forest text-charcoal" required />
                                                                 </div>
                                                             </div>
                                                         )}
                                                         {paymentMethod === 'bank' && (
-                                                            <div className="mt-6 bg-black p-6 border border-gray-800 text-sm">
-                                                                <p className="font-bold mb-2 text-lime font-display uppercase tracking-widest">Bank Details:</p>
-                                                                <p className="text-gray-400">Bank: Equity Bank<br/>Account Name: FIT N FINE KE<br/>Account No: 1234567890</p>
+                                                            <div className="mt-6 bg-sand p-6 border border-forest/10 text-sm">
+                                                                <p className="font-bold mb-2 text-forest font-display uppercase tracking-widest">Bank Details:</p>
+                                                                <p className="text-muted">Bank: Equity Bank<br/>Account Name: LANTEX OUTDOOR<br/>Account No: 1234567890</p>
                                                             </div>
                                                         )}
                                                     </div>
-                                                    <button type="submit" className="w-full bg-lime text-black py-5 text-sm font-bold uppercase tracking-widest mt-6 hover:bg-white transition-colors font-display">
+                                                    <button type="submit" className="w-full bg-forest text-sand py-5 text-sm font-bold uppercase tracking-widest mt-6 hover:bg-sunset hover:text-charcoal transition-colors font-display">
                                                         Pay KES {cartTotal.toLocaleString()}
                                                     </button>
                                                 </form>
@@ -457,27 +468,97 @@
                                         </div>
 
                                         {/* Order Summary Side */}
-                                        <div className="md:w-[35%] bg-black p-8 md:p-12 border-l border-gray-800 hidden md:block">
-                                            <h3 className="font-bold text-xs uppercase tracking-widest mb-6 border-b border-gray-800 pb-4 text-lime font-display">Order Summary</h3>
+                                        <div className="md:w-[35%] bg-sand p-8 md:p-12 border-l border-forest/10 hidden md:block">
+                                            <h3 className="font-bold text-xs uppercase tracking-widest mb-6 border-b border-forest/10 pb-4 text-forest font-display">Order Summary</h3>
                                             <div className="space-y-6 mb-8">
                                                 {cart.map(item => (
                                                     <div key={item.cartId} className="flex gap-4">
-                                                        <img src={item.image} alt={item.name} className="w-16 h-20 object-cover border border-gray-800" />
+                                                        <img src={item.image} alt={item.name} className="w-16 h-20 object-cover border border-forest/10" />
                                                         <div className="flex-1">
-                                                            <p className="font-display font-bold text-sm leading-tight">{item.name}</p>
-                                                            <p className="text-[10px] text-gray-500 mt-1 uppercase tracking-wider">QTY: 1</p>
-                                                            <p className="text-xs font-bold text-lime mt-2">KES {item.price.toLocaleString()}</p>
+                                                            <p className="font-display font-bold text-sm leading-tight text-forest">{item.name}</p>
+                                                            <p className="text-[10px] text-muted mt-1 uppercase tracking-wider">QTY: 1</p>
+                                                            <p className="text-xs font-bold text-sunset mt-2">KES {item.price.toLocaleString()}</p>
                                                         </div>
                                                     </div>
                                                 ))}
                                             </div>
-                                            <div className="border-t border-gray-800 pt-6 space-y-3 text-sm">
-                                                <div className="flex justify-between text-gray-400"><span>Subtotal</span><span>KES {cartTotal.toLocaleString()}</span></div>
-                                                <div className="flex justify-between text-gray-400"><span>Shipping</span><span>Free</span></div>
-                                                <div className="flex justify-between font-bold text-xl pt-4 border-t border-gray-800 mt-2 font-display"><span>TOTAL</span><span className="text-lime">KES {cartTotal.toLocaleString()}</span></div>
+                                            <div className="border-t border-forest/10 pt-6 space-y-3 text-sm">
+                                                <div className="flex justify-between text-muted"><span>Subtotal</span><span>KES {cartTotal.toLocaleString()}</span></div>
+                                                <div className="flex justify-between text-muted"><span>Shipping</span><span>Free</span></div>
+                                                <div className="flex justify-between font-bold text-xl pt-4 border-t border-forest/10 mt-2 font-display text-forest"><span>TOTAL</span><span>KES {cartTotal.toLocaleString()}</span></div>
                                             </div>
                                         </div>
                                     </>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* --- INFO MODALS (Shipping & Size Guide) --- */}
+                    {modalContent && (
+                        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                            <div className="absolute inset-0 bg-forest/80 backdrop-blur-md" onClick={() => setModalContent(null)}></div>
+                            
+                            <div className="relative bg-sand w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-8 md:p-12 border border-forest/20">
+                                <button onClick={() => setModalContent(null)} className="absolute top-6 right-6 text-forest/50 hover:text-forest hover:rotate-90 transition-all"><IconX /></button>
+                                
+                                {modalContent === 'shipping' && (
+                                    <div>
+                                        <h2 className="text-3xl font-display font-bold uppercase tracking-tight text-forest mb-8">Shipping & Returns</h2>
+                                        <div className="space-y-6 text-sm text-charcoal/80 leading-relaxed">
+                                            <div>
+                                                <h4 className="font-bold text-forest uppercase tracking-widest text-xs mb-2">Delivery</h4>
+                                                <p>We offer same-day delivery within Nairobi for orders placed before 2:00 PM. Outside Nairobi, delivery takes 1-3 business days via our trusted courier partners.</p>
+                                            </div>
+                                            <div>
+                                                <h4 className="font-bold text-forest uppercase tracking-widest text-xs mb-2">Hire Services</h4>
+                                                <p>Gear hired must be returned in the same condition. Late returns will incur a daily penalty fee. A security deposit may be required for high-value equipment.</p>
+                                            </div>
+                                            <div>
+                                                <h4 className="font-bold text-forest uppercase tracking-widest text-xs mb-2">Returns</h4>
+                                                <p>Purchased gear can be returned within 7 days of delivery if unused, with tags intact. Returns are subject to inspection. Hire items are non-refundable.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {modalContent === 'size' && (
+                                    <div>
+                                        <h2 className="text-3xl font-display font-bold uppercase tracking-tight text-forest mb-8">Apparel Size Guide</h2>
+                                        <div className="overflow-x-auto">
+                                            <table className="w-full text-sm text-center border-collapse">
+                                                <thead>
+                                                    <tr className="bg-forest text-sand">
+                                                        <th className="p-4 border border-forest/20 uppercase tracking-widest text-xs">Size</th>
+                                                        <th className="p-4 border border-forest/20 uppercase tracking-widest text-xs">Chest (in)</th>
+                                                        <th className="p-4 border border-forest/20 uppercase tracking-widest text-xs">Waist (in)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="bg-white text-charcoal">
+                                                    <tr>
+                                                        <td className="p-4 border border-forest/10 font-bold">SMALL</td>
+                                                        <td className="p-4 border border-forest/10">34 - 36</td>
+                                                        <td className="p-4 border border-forest/10">28 - 30</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="p-4 border border-forest/10 font-bold">MEDIUM</td>
+                                                        <td className="p-4 border border-forest/10">38 - 40</td>
+                                                        <td className="p-4 border border-forest/10">32 - 34</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="p-4 border border-forest/10 font-bold">LARGE</td>
+                                                        <td className="p-4 border border-forest/10">42 - 44</td>
+                                                        <td className="p-4 border border-forest/10">36 - 38</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td className="p-4 border border-forest/10 font-bold">XL</td>
+                                                        <td className="p-4 border border-forest/10">46 - 48</td>
+                                                        <td className="p-4 border border-forest/10">40 - 42</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
                                 )}
                             </div>
                         </div>
@@ -494,10 +575,6 @@
         @keyframes slideIn {
             from { transform: translateX(100%); }
             to { transform: translateX(0); }
-        }
-        /* For the hero text stroke effect */
-        .stroke-text {
-            color: transparent;
         }
     </style>
 </body>
